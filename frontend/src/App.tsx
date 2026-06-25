@@ -1,6 +1,7 @@
-import React from "react";
 import { useAuth } from "react-oidc-context";
+import { Routes, Route, Link } from "react-router-dom";
 import CatalogManager from "./CatalogManager";
+import CatalogPage from "./CatalogPage";
 
 function App() {
     const auth = useAuth();
@@ -27,7 +28,13 @@ function App() {
     return (
         <div className="min-h-screen bg-white text-gray-900 font-sans">
             <header className="bg-blue-800 text-white p-4 shadow-md flex justify-between items-center">
-                <h1 className="text-xl font-bold">Catalog Management</h1>
+                <div className="flex items-center gap-6">
+                    <h1 className="text-xl font-bold">Catalog Management</h1>
+                    <nav className="flex gap-4">
+                        <Link to="/" className="hover:text-blue-200">Dashboard</Link>
+                        <Link to="/catalogs" className="hover:text-blue-200">Catalogs</Link>
+                    </nav>
+                </div>
                 <div>
                     {auth.isAuthenticated ? (
                         <div className="flex items-center gap-4">
@@ -55,7 +62,10 @@ function App() {
             </header>
 
             <main className="container mx-auto p-4 mt-4">
-                <CatalogManager />
+                <Routes>
+                    <Route path="/" element={<CatalogManager />} />
+                    <Route path="/catalogs" element={<CatalogPage />} />
+                </Routes>
             </main>
         </div>
     );
