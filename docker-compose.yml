@@ -62,5 +62,18 @@ services:
     depends_on:
       - backend
 
+  warehouse:
+    build:
+      context: ./warehouse
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      DATABASE_URL: postgres://admin:admin_password@postgres:5432/catalog_db
+      PORT: 8001
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   postgres_data:
